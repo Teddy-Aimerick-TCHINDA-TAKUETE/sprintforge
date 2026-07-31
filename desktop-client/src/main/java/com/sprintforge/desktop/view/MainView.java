@@ -1,0 +1,92 @@
+package com.sprintforge.desktop.view;
+
+import com.sprintforge.desktop.client.ApiClient;
+import com.sprintforge.desktop.session.SessionManager;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+
+/**
+ * Structure generale de l'application une fois connecte : bandeau superieur,
+ * navigation laterale, zone de contenu centrale echangee selon l'onglet actif.
+ */
+public class MainView extends BorderPane {
+
+    private final ApiClient apiClient;
+    private final ProjectListView projectListView;
+    private final StatisticsView statisticsView;
+
+    public MainView(ApiClient apiClient, Runnable onLogout) {
+        this.apiClient = apiClient;
+        getStyleClass().add("main-view");
+
+        this.projectListView = new ProjectListView(apiClient, this::showTaskBoard);
+        this.statisticsView = new StatisticsView(apiClient);
+
+        setTop(buildHeader(onLogout));
+        setLeft(buildSidebar());
+        setCenter(projectListView);
+    }
+
+    private HBox buildHeader(Runnable onLogout) {
+        Label appName = new Label("SprintForge");
+        appName.getStyleClass().add("header-title");
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Label userLabel = new Label("%s (%s)".formatted(
+                SessionManager.getInstance().getUsername(), SessionManager.getInstance().getRole()));
+        userLabel.getStyleClass().add("header-user");
+
+        Button logoutButton = new Button("Deconnexion");
+        logoutButton.getStyleClass().add("secondary-button");
+        logoutButton.setOnAction(e -> onLogout.run());
+
+        HBox header = new HBox(16, appName, spacer, userLabel, logoutButton);
+        header.getStyleClass().add("header-bar");
+        header.setAlignment(Pos.CENTER_LEFT);
+        header.setPadding(new Insets(14, 24, 14, 24));
+        return header;
+    }
+
+    private VBox buildSidebar() {
+        ToggleGroup navGroup = new ToggleGroup();
+
+        ToggleButton projectsButton = new ToggleButton("Projets");
+        projectsButton.setToggleGroup(navGroup);
+        projectsButton.setSelected(true);
+        projectsButton.setMaxWidth(Double.MAX_VALUE);
+        projectsButton.getStyleClass().add("nav-button");
+        projectsButton.setOnAction(e -> setCenter(projectListView));
+
+        ToggleButton statisticsButton = new ToggleButton("Statistiques");
+        statisticsButton.setToggleGroup(navGroup);
+        statisticsButton.setMaxWidth(Double.MAX_VALUE);
+        statisticsButton.getStyleClass().add("nav-button");
+        statisticsButton.setOnAction(e -> {
+            statisticsView.refreshForCurrentProject();
+            setCenter(statisticsView);
+        });
+
+        VBox sidebar = new VBox(6, projectsButton, statisticsButton);
+        sidebar.getStyleClass().add("sidebar");
+        sidebar.setPadding(new Insets(20, 12, 20, 12));
+        sidebar.setPrefWidth(180);
+        return sidebar;
+    }
+
+    private void showTaskBoard(com.sprintforge.desktop.model.ProjectModels.ProjectResponse project) {
+        TaskBoardView taskBoardView = new TaskBoardView(apiClient, project, () -> setCenter(projectListView));
+        statisticsView.setCurrentProject(project);
+        setCenter(taskBoardView);
+    }
+}

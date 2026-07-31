@@ -1,0 +1,201 @@
+/*
+ * Identite visuelle de SprintForge : sidebar graphite, contenu clair "acier",
+ * accent "braise" (#FF6B35) qui rappelle la forge evoquee par le nom du produit.
+ * Les couleurs de statut (colonne Kanban / badges) codent une information reelle
+ * (l'etat de la tache), ce n'est pas une simple decoration.
+ */
+
+* {
+    -graphite-900: #161A21;
+    -graphite-700: #2B3240;
+    -steel-100: #F5F7FA;
+    -steel-200: #ECEFF3;
+    -steel-300: #DCE1E8;
+    -ink: #1C2230;
+    -ink-muted: #667085;
+    -ember: #FF6B35;
+    -ember-dark: #E0501C;
+    -status-todo: #8A93A3;
+    -status-progress: #3E7BFA;
+    -status-review: #E0A030;
+    -status-done: #2E9E6B;
+    -status-cancelled: #D64545;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.root {
+    -fx-background-color: -steel-100;
+}
+
+/* ---------- Ecran de connexion ---------- */
+
+.login-view {
+    -fx-background-color: -steel-100;
+    -fx-background-radius: 12;
+}
+
+.app-title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+
+.app-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -ink-muted;
+    -fx-padding: 0 0 12 0;
+}
+
+.status-label {
+    -fx-text-fill: -status-cancelled;
+    -fx-font-size: 12px;
+}
+
+.hint-label {
+    -fx-text-fill: -ink-muted;
+    -fx-font-size: 11px;
+}
+
+/* ---------- Boutons ---------- */
+
+.primary-button {
+    -fx-background-color: -ember;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: -ember-dark;
+}
+
+.secondary-button {
+    -fx-background-color: -steel-200;
+    -fx-text-fill: -ink;
+    -fx-background-radius: 6;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: -steel-300;
+}
+
+/* ---------- Structure generale ---------- */
+
+.header-bar {
+    -fx-background-color: -graphite-900;
+}
+
+.header-title {
+    -fx-text-fill: -ember;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.header-user {
+    -fx-text-fill: -steel-200;
+    -fx-font-size: 12px;
+}
+
+.sidebar {
+    -fx-background-color: -graphite-700;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -steel-200;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: derive(-graphite-900, 10%);
+}
+
+.nav-button:selected {
+    -fx-background-color: -ember;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.content-view {
+    -fx-background-color: -steel-100;
+}
+
+.view-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+
+/* ---------- Tableau Kanban ---------- */
+
+.board-scroll {
+    -fx-background-color: transparent;
+}
+
+.board-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.board-column {
+    -fx-background-color: -steel-200;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+}
+
+.column-header {
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+    -fx-font-size: 13px;
+}
+
+.task-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, rgba(28,34,48,0.08), 6, 0, 0, 2);
+}
+
+.card-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+    -fx-font-size: 13px;
+}
+
+.card-meta {
+    -fx-text-fill: -ink-muted;
+    -fx-font-size: 11px;
+}
+
+.badge {
+    -fx-background-radius: 10;
+    -fx-padding: 2 8;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-max-width: 100px;
+}
+
+.badge-bug {
+    -fx-background-color: -status-cancelled;
+}
+
+.badge-feature {
+    -fx-background-color: -status-progress;
+}
+
+.badge-user_story {
+    -fx-background-color: -status-done;
+}
+
+.status-choice {
+    -fx-background-radius: 6;
+    -fx-font-size: 11px;
+}
