@@ -1,0 +1,42 @@
+# Orchestration complete de SprintForge : base PostgreSQL + API Spring Boot.
+# Lancement : docker compose up --build
+# L'API applique automatiquement les migrations Flyway au demarrage.
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: sprintforge-postgres
+    environment:
+      POSTGRES_DB: sprintforge
+      POSTGRES_USER: sprintforge
+      POSTGRES_PASSWORD: sprintforge_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - sprintforge_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sprintforge -d sprintforge"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    container_name: sprintforge-backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_USERNAME: sprintforge
+      SPRING_DATASOURCE_PASSWORD: sprintforge_password
+      APP_JWT_SECRET: ${JWT_SECRET:-H6qoBGxpwRF8uNGYa9IHknIa2h997t5bkYFpUxScM6ajAAnxdHZySbHfWzpSoCVyJtVAzuifcgxhPmXdnu9k4w==}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  sprintforge_postgres_data:
