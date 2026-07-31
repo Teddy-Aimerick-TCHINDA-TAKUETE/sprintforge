@@ -1,0 +1,39 @@
+# --- Maven ---
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# --- IDE ---
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Environnement / secrets locaux ---
+.env
+*.env.local
+application-local.yml
+application-local.properties
+
+# --- JavaFX / build ---
+desktop-client/target/
+
+# --- Divers ---
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+HELP.md
