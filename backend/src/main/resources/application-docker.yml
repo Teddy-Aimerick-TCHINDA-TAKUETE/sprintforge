@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/sprintforge
+    username: ${SPRING_DATASOURCE_USERNAME:sprintforge}
+    password: ${SPRING_DATASOURCE_PASSWORD:sprintforge_password}
+
+logging:
+  level:
+    com.sprintforge: INFO

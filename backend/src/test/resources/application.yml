@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:sprintforge-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop   # Schema genere directement depuis les entites pour les tests
+    properties:
+      hibernate:
+        format_sql: false
+
+  flyway:
+    enabled: false            # Les migrations SQL ciblent PostgreSQL ; H2 utilise le schema JPA
+
+app:
+  jwt:
+    secret: dGVzdFNlY3JldEtleUZvclVuaXRUZXN0c09ubHlNdXN0QmVMb25nRW5vdWdoRm9ySFMyNTZBbGdvcml0aG0=
+    expiration: 3600000
+
+logging:
+  level:
+    com.sprintforge: WARN
+    org.springframework.security: WARN

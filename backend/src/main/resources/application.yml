@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: sprintforge-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sprintforge
+    username: sprintforge
+    password: sprintforge_password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Le schema est entierement pilote par Flyway, jamais par Hibernate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false    # Evite les requetes N+1 silencieuses en dehors des transactions
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  threads:
+    virtual:
+      enabled: true        # Threads virtuels (Project Loom, Java 21+) pour le pool Tomcat
+
+server:
+  port: 8080
+  shutdown: graceful
+
+app:
+  jwt:
+    # Cle de developpement generee aleatoirement (64 octets, encodee en Base64).
+    # A ECRASER en production via la variable d'environnement APP_JWT_SECRET.
+    secret: ${APP_JWT_SECRET:H6qoBGxpwRF8uNGYa9IHknIa2h997t5bkYFpUxScM6ajAAnxdHZySbHfWzpSoCVyJtVAzuifcgxhPmXdnu9k4w==}
+    expiration: 86400000 # 24h en millisecondes
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+logging:
+  level:
+    com.sprintforge: INFO
+    org.springframework.security: WARN
+  pattern:
+    console: "%d{HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
