@@ -132,6 +132,10 @@ public class TaskBoardView extends VBox {
                 ? "Assigne a " + task.assigneeUsername() : "Non assigne");
         assigneeLabel.getStyleClass().add("card-meta");
 
+        Label extraLabel = new Label(describeExtraFields(task));
+        extraLabel.getStyleClass().add("card-meta");
+        extraLabel.setWrapText(true);
+
         ChoiceBox<TaskStatus> statusChoice = new ChoiceBox<>();
         statusChoice.getItems().addAll(Arrays.asList(TaskStatus.values()));
         statusChoice.setValue(task.status());
@@ -143,9 +147,24 @@ public class TaskBoardView extends VBox {
             }
         });
 
-        VBox card = new VBox(6, typeLabel, titleLabel, metaLabel, assigneeLabel, statusChoice);
+        VBox card = new VBox(6, typeLabel, titleLabel, metaLabel, assigneeLabel, extraLabel, statusChoice);
         card.getStyleClass().add("task-card");
         return card;
+    }
+
+    /**
+     * Traduit la {@code Map<String, Object>} generique {@code extraFields} en une
+     * ligne lisible, specifique au type de la tache - cote client, faute de
+     * sous-classes typees, c'est une {@code Map} generique qu'on interprete ici.
+     */
+    private String describeExtraFields(TaskResponse task) {
+        var extra = task.extraFields();
+        return switch (task.type()) {
+            case "BUG" -> "Severite : %s".formatted(extra.getOrDefault("severity", "?"));
+            case "FEATURE" -> "Valeur business : %s/10".formatted(extra.getOrDefault("businessValue", "?"));
+            case "USER_STORY" -> "Points : %s".formatted(extra.getOrDefault("storyPoints", "?"));
+            default -> "";
+        };
     }
 
     private void changeStatus(TaskResponse task, TaskStatus newStatus) {
