@@ -22,17 +22,24 @@
     </description>
 
     <properties>
-        <java.version>25</java.version>
-        <maven.compiler.release>25</maven.compiler.release>
+        <java.version>21</java.version>
+        <maven.compiler.release>21</maven.compiler.release>
         <jjwt.version>0.12.6</jjwt.version>
         <springdoc.version>3.0.3</springdoc.version>
     </properties>
 
     <dependencies>
-        <!-- Web / REST -->
+        <!-- Web / REST.
+             spring-boot-starter-web est deprecie en Spring Boot 4 au profit de deux
+             starters distincts : le framework web (webmvc) et le serveur embarque
+             (tomcat), desormais decouples l'un de l'autre. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-tomcat</artifactId>
         </dependency>
 
         <!-- Persistance JPA -->
@@ -53,10 +60,13 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
-        <!-- AOP (annotations personnalisees : @LogExecutionTime) -->
+        <!-- AOP (annotations personnalisees : @LogExecutionTime).
+             Spring Boot 4 a renomme ce starter en "spring-boot-starter-aspectj"
+             (le contenu est identique : Spring AOP + AspectJ weaver pour les
+             expressions de pointcut) - voir le guide de migration officiel. -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-aop</artifactId>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
         </dependency>
 
         <!-- Actuator (healthcheck Docker, metriques) -->
@@ -131,6 +141,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
