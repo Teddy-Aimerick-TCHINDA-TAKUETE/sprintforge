@@ -1,5 +1,12 @@
 package com.sprintforge.backend.service;
 
+import java.time.Instant;
+import java.util.List;
+
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.sprintforge.backend.annotation.LogExecutionTime;
 import com.sprintforge.backend.domain.entity.Comment;
 import com.sprintforge.backend.domain.entity.Project;
@@ -17,14 +24,9 @@ import com.sprintforge.backend.repository.CommentRepository;
 import com.sprintforge.backend.repository.ProjectRepository;
 import com.sprintforge.backend.repository.TaskRepository;
 import com.sprintforge.backend.repository.UserRepository;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.time.Instant;
-import java.util.List;
 
 /**
  * Coeur de la logique metier liee aux taches : creation (via {@link TaskFactory}),
@@ -35,6 +37,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 @Slf4j
+@Transactional(readOnly = true)
 public class TaskService {
 
     private final TaskRepository taskRepository;

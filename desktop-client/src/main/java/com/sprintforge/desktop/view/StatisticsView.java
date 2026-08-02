@@ -1,8 +1,11 @@
 package com.sprintforge.desktop.view;
 
+import java.util.concurrent.CompletableFuture;
+
 import com.sprintforge.desktop.client.ApiClient;
 import com.sprintforge.desktop.model.ProjectModels.ProjectResponse;
 import com.sprintforge.desktop.model.TaskModels.TaskStatisticsResponse;
+
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
@@ -15,8 +18,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-
-import java.util.concurrent.CompletableFuture;
 
 /**
  * Visualise les statistiques d'un projet (calculees cote serveur via l'API
@@ -67,6 +68,13 @@ public class StatisticsView extends VBox {
                 .whenComplete((stats, error) -> Platform.runLater(() -> {
                     if (error == null) {
                         render((TaskStatisticsResponse) stats);
+                    } else {
+                        Throwable cause = error.getCause() != null ? error.getCause() : error;
+                        String message = cause instanceof com.sprintforge.desktop.client.ApiException apiException
+                                ? apiException.getMessage() : cause.getMessage();
+                        summaryLabel.setText("Erreur : " + message);
+                        new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.ERROR, message,
+                                javafx.scene.control.ButtonType.OK).showAndWait();
                     }
                 }));
     }

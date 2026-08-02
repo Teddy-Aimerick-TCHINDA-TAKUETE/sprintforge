@@ -1,9 +1,15 @@
 package com.sprintforge.desktop.view;
 
+import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
+
 import com.sprintforge.desktop.client.ApiClient;
 import com.sprintforge.desktop.client.ApiException;
 import com.sprintforge.desktop.model.ProjectModels.CreateProjectRequest;
 import com.sprintforge.desktop.model.ProjectModels.ProjectResponse;
+
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -24,11 +30,6 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.util.Callback;
-
-import java.util.List;
-import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
 
 /**
  * Liste des projets sous forme de tableau. Double-cliquer une ligne ouvre le
@@ -119,12 +120,14 @@ public class ProjectListView extends VBox {
                 .whenComplete((result, error) -> Platform.runLater(() -> {
                     if (error == null) {
                         projects.setAll(result);
+                    } else {
+                        showError(error);
                     }
                 }));
     }
 
     private void openCreateDialog() {
-        Dialog<Void> dialog = new Dialog<>();
+        Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Nouveau projet");
         dialog.getDialogPane().getStylesheets().addAll(getScene().getStylesheets());
 
@@ -143,11 +146,12 @@ public class ProjectListView extends VBox {
 
         dialog.getDialogPane().setContent(grid);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.CANCEL, ButtonType.OK);
+        dialog.setResultConverter(buttonType -> buttonType);
 
-        Optional<Void> result = dialog.showAndWait().filter(bt -> bt == ButtonType.OK).map(bt -> {
+        Optional<ButtonType> result = dialog.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
             createProject(nameField.getText().trim(), descriptionArea.getText().trim());
-            return null;
-        });
+        }
     }
 
     private void createProject(String name, String description) {

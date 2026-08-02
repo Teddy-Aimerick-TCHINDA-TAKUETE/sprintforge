@@ -14,31 +14,26 @@ import javafx.geometry.Insets;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
-import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
-/**
- * Boite de dialogue de creation de tache. Les champs specifiques (severite,
- * valeur business, points d'histoire...) s'affichent ou se masquent selon le
- * {@link TaskType} choisi, en miroir cote UI du polymorphisme applique cote
- * serveur par {@code TaskFactory}.
- */
 public final class TaskFormDialog {
 
     private TaskFormDialog() {
     }
 
     public static void show(ApiClient apiClient, ProjectResponse project, Runnable onCreated) {
-        Dialog<Void> dialog = new Dialog<>();
+        Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle("Nouvelle tache - " + project.name());
         dialog.getDialogPane().setPrefWidth(460);
 
@@ -57,7 +52,7 @@ public final class TaskFormDialog {
         priorityChoice.getItems().addAll(Priority.values());
         priorityChoice.setValue(Priority.MEDIUM);
 
-        ChoiceBox<UserResponse> assigneeChoice = new ChoiceBox<>();
+        ComboBox<UserResponse> assigneeChoice = new ComboBox<>();
         assigneeChoice.setPromptText("Non assigne");
         loadAssignees(apiClient, assigneeChoice);
 
@@ -110,26 +105,30 @@ public final class TaskFormDialog {
 
         dialog.getDialogPane().setContent(grid);
         dialog.getDialogPane().getButtonTypes().addAll(ButtonType.CANCEL, ButtonType.OK);
+        dialog.setResultConverter(buttonType -> buttonType);
 
-        dialog.showAndWait().filter(bt -> bt == ButtonType.OK).ifPresent(bt -> {
-            CreateTaskRequest request = new CreateTaskRequest(
-                    titleField.getText().trim(),
-                    descriptionArea.getText().trim(),
-                    project.id(),
-                    assigneeChoice.getValue() != null ? assigneeChoice.getValue().username() : null,
-                    typeChoice.getValue(),
-                    priorityChoice.getValue(),
-                    typeChoice.getValue() == TaskType.BUG ? severityChoice.getValue() : null,
-                    typeChoice.getValue() == TaskType.BUG ? stepsArea.getText().trim() : null,
-                    typeChoice.getValue() == TaskType.FEATURE ? businessValueSpinner.getValue() : null,
-                    typeChoice.getValue() == TaskType.USER_STORY ? storyPointsChoice.getValue() : null,
-                    typeChoice.getValue() == TaskType.USER_STORY ? criteriaArea.getText().trim() : null
-            );
-            submit(apiClient, request, onCreated);
-        });
+        Optional<ButtonType> result = dialog.showAndWait();
+        if (result.isEmpty() || result.get() != ButtonType.OK) {
+            return;
+        }
+
+        CreateTaskRequest request = new CreateTaskRequest(
+                titleField.getText().trim(),
+                descriptionArea.getText().trim(),
+                project.id(),
+                assigneeChoice.getValue() != null ? assigneeChoice.getValue().username() : null,
+                typeChoice.getValue(),
+                priorityChoice.getValue(),
+                typeChoice.getValue() == TaskType.BUG ? severityChoice.getValue() : null,
+                typeChoice.getValue() == TaskType.BUG ? stepsArea.getText().trim() : null,
+                typeChoice.getValue() == TaskType.FEATURE ? businessValueSpinner.getValue() : null,
+                typeChoice.getValue() == TaskType.USER_STORY ? storyPointsChoice.getValue() : null,
+                typeChoice.getValue() == TaskType.USER_STORY ? criteriaArea.getText().trim() : null
+        );
+        submit(apiClient, request, onCreated);
     }
 
-    private static void loadAssignees(ApiClient apiClient, ChoiceBox<UserResponse> assigneeChoice) {
+    private static void loadAssignees(ApiClient apiClient, ComboBox<UserResponse> assigneeChoice) {
         CompletableFuture
                 .supplyAsync(() -> apiClient.<List<UserResponse>>get(
                         "/api/users",

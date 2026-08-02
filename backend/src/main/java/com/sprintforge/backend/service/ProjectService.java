@@ -1,5 +1,10 @@
 package com.sprintforge.backend.service;
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.sprintforge.backend.domain.entity.Project;
 import com.sprintforge.backend.domain.entity.User;
 import com.sprintforge.backend.dto.ProjectDtos.CreateProjectRequest;
@@ -9,14 +14,12 @@ import com.sprintforge.backend.exception.ResourceNotFoundException;
 import com.sprintforge.backend.mapper.ProjectMapper;
 import com.sprintforge.backend.repository.ProjectRepository;
 import com.sprintforge.backend.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class ProjectService {
 
     private final ProjectRepository projectRepository;

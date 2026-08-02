@@ -8,6 +8,7 @@ import com.sprintforge.backend.dto.TaskDtos.TaskStatisticsResponse;
 import com.sprintforge.backend.repository.TaskRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.util.List;
@@ -26,6 +27,7 @@ import java.util.stream.Collectors;
  */
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class StatisticsService {
 
     private static final int TOP_ASSIGNEES_LIMIT = 3;

@@ -1,11 +1,16 @@
 package com.sprintforge.desktop.view;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
 import com.sprintforge.desktop.client.ApiClient;
 import com.sprintforge.desktop.client.ApiException;
 import com.sprintforge.desktop.model.ProjectModels.ProjectResponse;
 import com.sprintforge.desktop.model.TaskModels.TaskResponse;
 import com.sprintforge.desktop.model.TaskModels.TaskStatus;
 import com.sprintforge.desktop.model.TaskModels.UpdateTaskStatusRequest;
+
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -19,10 +24,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-
-import java.util.Arrays;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * Tableau Kanban d'un projet : une colonne par {@link TaskStatus}. Le client ne
@@ -89,6 +90,8 @@ public class TaskBoardView extends VBox {
                 .whenComplete((tasks, error) -> Platform.runLater(() -> {
                     if (error == null) {
                         renderColumns(tasks);
+                    } else {
+                        showError(error);
                     }
                 }));
     }
