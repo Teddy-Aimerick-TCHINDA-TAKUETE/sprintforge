@@ -19,6 +19,8 @@ app:
   jwt:
     secret: dGVzdFNlY3JldEtleUZvclVuaXRUZXN0c09ubHlNdXN0QmVMb25nRW5vdWdoRm9ySFMyNTZBbGdvcml0aG0=
     expiration: 3600000
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:5173
 
 logging:
   level:

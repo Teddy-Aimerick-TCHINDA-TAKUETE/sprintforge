@@ -35,6 +35,8 @@ app:
     # A ECRASER en production via la variable d'environnement APP_JWT_SECRET.
     secret: ${APP_JWT_SECRET:H6qoBGxpwRF8uNGYa9IHknIa2h997t5bkYFpUxScM6ajAAnxdHZySbHfWzpSoCVyJtVAzuifcgxhPmXdnu9k4w==}
     expiration: 86400000 # 24h en millisecondes
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
 
 springdoc:
   api-docs:

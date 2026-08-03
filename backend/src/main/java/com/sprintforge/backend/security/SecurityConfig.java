@@ -1,5 +1,6 @@
 package com.sprintforge.backend.security;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -16,17 +17,16 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
-import lombok.RequiredArgsConstructor;
+import org.springframework.web.cors.CorsConfigurationSource;
 
 /**
  * Configuration centrale de Spring Security : API sans etat (aucune session HTTP,
  * chaque requete porte son propre JWT), CSRF desactive (pertinent pour un formulaire
  * de session, pas pour une API a jetons), et regles d'autorisation par role.
  * <p>
- * {@link UserDetailsService} est fourni comme une simple lambda : c'est une interface
- * fonctionnelle (une seule methode abstraite, {@code loadUserByUsername}), ce qui rend
- * une classe d'implementation dediee superflue.
+ * {@link UserDetailsService} et {@link PasswordEncoder} sont injectes (definis
+ * dans {@link ApplicationConfig}) plutot que declares ici : voir le commentaire
+ * de cette classe pour la dependance circulaire que ce decoupage evite.
  */
 @Configuration
 @EnableWebSecurity
@@ -51,8 +51,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http,
+                                                     CorsConfigurationSource corsConfigurationSource) throws Exception {
         http
+                .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth

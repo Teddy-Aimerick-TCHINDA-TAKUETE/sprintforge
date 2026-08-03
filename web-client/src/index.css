@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/*
+ * Palette "forge" : reprend exactement les memes teintes que le client JavaFX
+ * (graphite + braise orange) pour une identite de marque coherente entre les
+ * deux interfaces de SprintForge. Declaree via @theme (Tailwind v4, config CSS
+ * native) plutot qu'un tailwind.config.js separe.
+ */
+@theme {
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+
+  --color-graphite-900: #161a21;
+  --color-graphite-700: #2b3240;
+  --color-steel-50: #f5f7fa;
+  --color-steel-100: #eceff3;
+  --color-steel-200: #dce1e8;
+  --color-steel-300: #c3cad4;
+  --color-ink: #1c2230;
+  --color-ink-muted: #667085;
+
+  --color-ember: #ff6b35;
+  --color-ember-dark: #e0501c;
+  --color-ember-light: #ffe4d6;
+
+  --color-status-todo: #8a93a3;
+  --color-status-progress: #3e7bfa;
+  --color-status-review: #e0a030;
+  --color-status-done: #2e9e6b;
+  --color-status-cancelled: #d64545;
+}
+
+@layer base {
+  body {
+    @apply bg-steel-50 text-ink antialiased;
+  }
+}

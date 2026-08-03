@@ -51,13 +51,42 @@ jobs:
         working-directory: ./desktop-client
         run: mvn -B clean compile
 
-  docker-build:
-    name: Build de l'image Docker backend
+  web:
+    name: Lint & build client web (React)
     runs-on: ubuntu-latest
-    needs: backend
     steps:
       - name: Recuperer le code
         uses: actions/checkout@v4
 
-      - name: Construire l'image (sans la publier)
+      - name: Installer Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web-client/package-lock.json
+
+      - name: Installer les dependances
+        working-directory: ./web-client
+        run: npm ci
+
+      - name: Analyse statique (lint)
+        working-directory: ./web-client
+        run: npm run lint
+
+      - name: Compiler (verification des types + bundle de production)
+        working-directory: ./web-client
+        run: npm run build
+
+  docker-build:
+    name: Build des images Docker
+    runs-on: ubuntu-latest
+    needs: [ backend, web ]
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Construire l'image backend (sans la publier)
         run: docker build -t sprintforge-backend:ci ./backend
+
+      - name: Construire l'image web-client (sans la publier)
+        run: docker build -t sprintforge-web:ci ./web-client

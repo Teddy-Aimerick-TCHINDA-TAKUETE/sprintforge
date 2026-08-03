@@ -1,6 +1,9 @@
-# Orchestration complete de SprintForge : base PostgreSQL + API Spring Boot.
+# Orchestration complete de SprintForge : base PostgreSQL + API Spring Boot +
+# client web React (Nginx).
 # Lancement : docker compose up --build
 # L'API applique automatiquement les migrations Flyway au demarrage.
+# Client web  : http://localhost:3000
+# API/Swagger : http://localhost:8080/swagger-ui.html
 
 services:
 
@@ -33,9 +36,20 @@ services:
       SPRING_DATASOURCE_USERNAME: sprintforge
       SPRING_DATASOURCE_PASSWORD: sprintforge_password
       APP_JWT_SECRET: ${JWT_SECRET:-H6qoBGxpwRF8uNGYa9IHknIa2h997t5bkYFpUxScM6ajAAnxdHZySbHfWzpSoCVyJtVAzuifcgxhPmXdnu9k4w==}
+      APP_CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:5173}
     depends_on:
       postgres:
         condition: service_healthy
+    restart: unless-stopped
+
+  web-client:
+    build:
+      context: ./web-client
+    container_name: sprintforge-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
     restart: unless-stopped
 
 volumes:
