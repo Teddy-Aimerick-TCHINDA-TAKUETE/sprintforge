@@ -18,11 +18,15 @@ function describeExtraFields(task: TaskResponse): string {
 interface TaskCardProps {
   task: TaskResponse;
   onStatusChange: (taskId: number, newStatus: TaskStatus) => void;
+  onOpenDetails: (taskId: number) => void;
 }
 
-export function TaskCard({ task, onStatusChange }: TaskCardProps) {
+export function TaskCard({ task, onStatusChange, onOpenDetails }: TaskCardProps) {
   return (
-    <div className="space-y-1.5 rounded-lg bg-white p-3 shadow-sm ring-1 ring-black/5">
+    <div
+      onClick={() => onOpenDetails(task.id)}
+      className="cursor-pointer space-y-1.5 rounded-lg bg-white p-3 shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md"
+    >
       <TypeBadge type={task.type} />
       <p className="text-sm font-bold text-ink">{task.title}</p>
       <p className="text-xs text-ink-muted">
@@ -34,6 +38,7 @@ export function TaskCard({ task, onStatusChange }: TaskCardProps) {
       <p className="text-xs text-ink-muted">{describeExtraFields(task)}</p>
       <select
         value={task.status}
+        onClick={(e) => e.stopPropagation()}
         onChange={(e) => onStatusChange(task.id, e.target.value as TaskStatus)}
         className="mt-1 w-full rounded-md border border-steel-300 px-2 py-1 text-xs focus:border-ember focus:outline-none"
       >
@@ -43,6 +48,15 @@ export function TaskCard({ task, onStatusChange }: TaskCardProps) {
           </option>
         ))}
       </select>
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpenDetails(task.id);
+        }}
+        className="w-full pt-1 text-center text-xs font-medium text-ember hover:underline"
+      >
+        Voir le detail &amp; commentaires
+      </button>
     </div>
   );
 }

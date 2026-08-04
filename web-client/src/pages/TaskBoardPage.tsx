@@ -7,6 +7,7 @@ import type { ProjectResponse } from "../types/project";
 import type { TaskResponse, TaskStatus } from "../types/task";
 import { KanbanBoard } from "../components/tasks/KanbanBoard";
 import { CreateTaskModal } from "../components/tasks/CreateTaskModal";
+import { TaskDetailModal } from "../components/tasks/TaskDetailModal";
 import { ErrorBanner } from "../components/common/ErrorBanner";
 
 export function TaskBoardPage() {
@@ -17,7 +18,8 @@ export function TaskBoardPage() {
   const [project, setProject] = useState<ProjectResponse | null>(null);
   const [tasks, setTasks] = useState<TaskResponse[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [selectedTaskId, setSelectedTaskId] = useState<number | null>(null);
 
   const refresh = useCallback(() => {
     setError(null);
@@ -56,7 +58,7 @@ export function TaskBoardPage() {
           <h1 className="text-2xl font-extrabold text-ink">{project?.name ?? "..."}</h1>
         </div>
         <button
-          onClick={() => setModalOpen(true)}
+          onClick={() => setCreateModalOpen(true)}
           className="rounded-md bg-ember px-4 py-2.5 text-sm font-bold text-white hover:bg-ember-dark"
         >
           + Nouvelle tache
@@ -65,10 +67,18 @@ export function TaskBoardPage() {
 
       {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
 
-      <KanbanBoard tasks={tasks} onStatusChange={handleStatusChange} />
+      <KanbanBoard tasks={tasks} onStatusChange={handleStatusChange} onOpenDetails={setSelectedTaskId} />
 
-      {modalOpen && (
-        <CreateTaskModal projectId={id} onClose={() => setModalOpen(false)} onCreated={refresh} />
+      {createModalOpen && (
+        <CreateTaskModal projectId={id} onClose={() => setCreateModalOpen(false)} onCreated={refresh} />
+      )}
+
+      {selectedTaskId !== null && (
+        <TaskDetailModal
+          taskId={selectedTaskId}
+          onClose={() => setSelectedTaskId(null)}
+          onChanged={refresh}
+        />
       )}
     </div>
   );

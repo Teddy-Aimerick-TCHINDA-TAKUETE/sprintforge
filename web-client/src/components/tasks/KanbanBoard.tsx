@@ -5,9 +5,10 @@ import { TaskCard } from "./TaskCard";
 interface KanbanBoardProps {
   tasks: TaskResponse[];
   onStatusChange: (taskId: number, newStatus: TaskStatus) => void;
+  onOpenDetails: (taskId: number) => void;
 }
 
-export function KanbanBoard({ tasks, onStatusChange }: KanbanBoardProps) {
+export function KanbanBoard({ tasks, onStatusChange, onOpenDetails }: KanbanBoardProps) {
   return (
     <div className="flex gap-4 overflow-x-auto pb-4">
       {TASK_STATUSES.map((status) => {
@@ -19,7 +20,12 @@ export function KanbanBoard({ tasks, onStatusChange }: KanbanBoardProps) {
             </h3>
             <div className="space-y-2.5">
               {tasksForStatus.map((task) => (
-                <TaskCard key={task.id} task={task} onStatusChange={onStatusChange} />
+                <TaskCard
+                  key={task.id}
+                  task={task}
+                  onStatusChange={onStatusChange}
+                  onOpenDetails={onOpenDetails}
+                />
               ))}
             </div>
           </div>

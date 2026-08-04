@@ -67,7 +67,7 @@ Le backend expose une API REST stateless (aucune session serveur : chaque requê
 - **Gestion de projets** : création, consultation, suppression (rôles Manager/Admin)
 - **Gestion de tâches polymorphes** : Bugs (gravité, étapes de reproduction), Fonctionnalités (valeur business), User Stories (points d'histoire, critères d'acceptation)
 - **Machine à états** sur le statut des tâches (À faire → En cours → En revue → Terminé/Annulé), validée côté serveur
-- **Commentaires** sur les tâches
+- **Commentaires** sur les tâches, avec fil de discussion consultable et alimentable depuis une vue de détail (client web ; le client JavaFX gère la création/lecture via l'API mais n'a pas encore d'écran dédié, voir [Pistes d'évolution](#pistes-dévolution))
 - **Statistiques** : répartition par statut/priorité, temps moyen de résolution, top assignés, charge totale — calculées via l'API Stream, visualisées en graphiques (JavaFX Charts côté bureau, Recharts côté web)
 - **Rôles** : `ADMIN`, `MANAGER`, `DEVELOPER`, avec autorisations fines (`@PreAuthorize`)
 - **Client bureau JavaFX** : connexion, tableau Kanban, création de tâches, graphiques de statistiques
@@ -109,7 +109,8 @@ Le tableau ci-dessous relie chaque exigence technique à son implémentation con
 | **Routage protégé** | `ProtectedRoute`, `react-router-dom` v7 |
 | **Intercepteurs HTTP** | `api/client.ts` (Axios) — injection automatique du Bearer JWT, déballage de l'enveloppe `ApiResponse<T>`, traduction des erreurs |
 | **Chargement à la demande (code-splitting)** | `App.tsx` — `React.lazy` + `Suspense` par route, le module Recharts n'est chargé que sur la page Statistiques |
-| **Composition de composants** | `Modal` générique réutilisé par les deux formulaires de création |
+| **Composition de composants** | `Modal` générique réutilisé par les trois formulaires/vues (création de projet, création de tâche, détail de tâche) |
+| **Maîtrise de la propagation d'événements** | `TaskCard` : le clic sur la carte ouvre le détail, mais `stopPropagation` sur le menu de statut évite qu'un changement de statut ne déclenche aussi l'ouverture |
 | **Design system minimal cohérent** | Palette de marque partagée avec le client JavaFX (Tailwind v4, configuration CSS-native via `@theme`) |
 
 ## Stack technique
@@ -272,7 +273,7 @@ Quelques décisions ont été prises en conscience de leurs alternatives, et doc
 - Tests d'intégration avec Testcontainers (PostgreSQL réel plutôt que H2)
 - Notifications email réelles (`JavaMailSender`) en remplacement du mock actuel
 - Tests du client web (Vitest + React Testing Library pour les composants, Playwright pour le end-to-end)
-- Vue "détail de tâche" avec fil de commentaires sur le client web (l'API existe déjà, l'écran n'a pas encore été construit)
+- Vue "détail de tâche" équivalente sur le client JavaFX, pour retrouver la parité avec le client web
 
 ## Licence
 
