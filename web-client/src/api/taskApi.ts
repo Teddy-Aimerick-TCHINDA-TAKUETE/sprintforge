@@ -12,6 +12,8 @@ export const taskApi = {
   getByProject: (projectId: number) =>
     apiClient.get<TaskResponse[]>("/tasks", { params: { projectId } }).then((res) => res.data),
 
+  getMine: () => apiClient.get<TaskResponse[]>("/tasks/mine").then((res) => res.data),
+
   getById: (id: number) => apiClient.get<TaskResponse>(`/tasks/${id}`).then((res) => res.data),
 
   create: (request: CreateTaskRequest) =>

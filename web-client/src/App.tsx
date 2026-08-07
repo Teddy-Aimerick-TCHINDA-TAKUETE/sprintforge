@@ -13,6 +13,7 @@ const TaskBoardPage = lazy(() => import("./pages/TaskBoardPage").then((m) => ({ 
 const StatisticsPage = lazy(() =>
   import("./pages/StatisticsPage").then((m) => ({ default: m.StatisticsPage })),
 );
+const ProfilePage = lazy(() => import("./pages/ProfilePage").then((m) => ({ default: m.ProfilePage })));
 
 function PageFallback() {
   return <p className="p-6 text-sm text-ink-muted">Chargement...</p>;
@@ -36,6 +37,7 @@ export default function App() {
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/:projectId" element={<TaskBoardPage />} />
               <Route path="/statistics" element={<StatisticsPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
               <Route path="/" element={<Navigate to="/projects" replace />} />
             </Route>
 

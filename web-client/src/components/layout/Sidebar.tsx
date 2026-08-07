@@ -21,6 +21,14 @@ export function Sidebar() {
       >
         Statistiques
       </NavLink>
+      <NavLink
+        to="/profile"
+        className={({ isActive }) =>
+          `${LINK_BASE} ${isActive ? "bg-ember font-bold text-white" : "text-steel-200 hover:bg-graphite-900"}`
+        }
+      >
+        Mon profil
+      </NavLink>
     </nav>
   );
 }
