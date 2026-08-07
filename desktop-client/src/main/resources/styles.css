@@ -199,3 +199,23 @@
     -fx-background-radius: 6;
     -fx-font-size: 11px;
 }
+
+/* ---------- Profil ---------- */
+
+.avatar-circle {
+    -fx-background-color: -ember;
+    -fx-background-radius: 28;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+.stat-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -ember;
+}
+
+.badge-role {
+    -fx-background-color: -graphite-700;
+}

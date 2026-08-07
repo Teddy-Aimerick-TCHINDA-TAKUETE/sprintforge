@@ -23,6 +23,7 @@ public class MainView extends BorderPane {
     private final ApiClient apiClient;
     private final ProjectListView projectListView;
     private final StatisticsView statisticsView;
+    private final ProfileView profileView;
 
     public MainView(ApiClient apiClient, Runnable onLogout) {
         this.apiClient = apiClient;
@@ -30,6 +31,7 @@ public class MainView extends BorderPane {
 
         this.projectListView = new ProjectListView(apiClient, this::showTaskBoard);
         this.statisticsView = new StatisticsView(apiClient);
+        this.profileView = new ProfileView(apiClient);
 
         setTop(buildHeader(onLogout));
         setLeft(buildSidebar());
@@ -77,7 +79,16 @@ public class MainView extends BorderPane {
             setCenter(statisticsView);
         });
 
-        VBox sidebar = new VBox(6, projectsButton, statisticsButton);
+        ToggleButton profileButton = new ToggleButton("Mon profil");
+        profileButton.setToggleGroup(navGroup);
+        profileButton.setMaxWidth(Double.MAX_VALUE);
+        profileButton.getStyleClass().add("nav-button");
+        profileButton.setOnAction(e -> {
+            profileView.refresh();
+            setCenter(profileView);
+        });
+
+        VBox sidebar = new VBox(6, projectsButton, statisticsButton, profileButton);
         sidebar.getStyleClass().add("sidebar");
         sidebar.setPadding(new Insets(20, 12, 20, 12));
         sidebar.setPrefWidth(180);
