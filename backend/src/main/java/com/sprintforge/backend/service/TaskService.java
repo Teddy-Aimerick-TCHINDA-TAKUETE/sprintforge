@@ -82,6 +82,12 @@ public class TaskService {
                 .toList();
     }
 
+    public List<TaskResponse> getTasksByAssignee(String username) {
+        return taskRepository.findByAssigneeUsername(username).stream()
+                .map(taskMapper::toResponse)
+                .toList();
+    }
+
     @Transactional
     public TaskResponse updateStatus(Long taskId, TaskStatus newStatus) {
         Task task = findTaskOrThrow(taskId);

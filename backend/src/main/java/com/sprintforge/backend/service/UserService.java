@@ -1,15 +1,17 @@
 package com.sprintforge.backend.service;
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.sprintforge.backend.domain.entity.User;
 import com.sprintforge.backend.domain.enums.Role;
 import com.sprintforge.backend.dto.UserDtos.UserResponse;
 import com.sprintforge.backend.exception.ResourceNotFoundException;
 import com.sprintforge.backend.repository.UserRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
@@ -21,6 +23,12 @@ public class UserService {
         return userRepository.findAll().stream()
                 .map(this::toResponse)
                 .toList();
+    }
+
+    public UserResponse getCurrentUser(String username) {
+        return userRepository.findByUsername(username)
+                .map(this::toResponse)
+                .orElseThrow(() -> new ResourceNotFoundException("Utilisateur", username));
     }
 
     @Transactional

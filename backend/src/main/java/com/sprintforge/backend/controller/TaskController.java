@@ -1,16 +1,7 @@
 package com.sprintforge.backend.controller;
 
-import com.sprintforge.backend.dto.ApiResponse;
-import com.sprintforge.backend.dto.CommentDtos.CommentResponse;
-import com.sprintforge.backend.dto.CommentDtos.CreateCommentRequest;
-import com.sprintforge.backend.dto.TaskDtos.CreateTaskRequest;
-import com.sprintforge.backend.dto.TaskDtos.TaskResponse;
-import com.sprintforge.backend.dto.TaskDtos.UpdateTaskStatusRequest;
-import com.sprintforge.backend.service.TaskService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -25,7 +16,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
+import com.sprintforge.backend.dto.ApiResponse;
+import com.sprintforge.backend.dto.CommentDtos.CommentResponse;
+import com.sprintforge.backend.dto.CommentDtos.CreateCommentRequest;
+import com.sprintforge.backend.dto.TaskDtos.CreateTaskRequest;
+import com.sprintforge.backend.dto.TaskDtos.TaskResponse;
+import com.sprintforge.backend.dto.TaskDtos.UpdateTaskStatusRequest;
+import com.sprintforge.backend.service.TaskService;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/tasks")
@@ -52,6 +54,12 @@ public class TaskController {
     @Operation(summary = "Lister les taches d'un projet")
     public ResponseEntity<ApiResponse<List<TaskResponse>>> getByProject(@RequestParam Long projectId) {
         return ResponseEntity.ok(ApiResponse.ok(taskService.getTasksByProject(projectId)));
+    }
+
+    @GetMapping("/mine")
+    @Operation(summary = "Lister mes taches assignees, tous projets confondus")
+    public ResponseEntity<ApiResponse<List<TaskResponse>>> getMine(Authentication authentication) {
+        return ResponseEntity.ok(ApiResponse.ok(taskService.getTasksByAssignee(authentication.getName())));
     }
 
     @PatchMapping("/{id}/status")
