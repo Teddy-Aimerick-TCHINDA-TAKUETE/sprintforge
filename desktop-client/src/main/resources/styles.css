@@ -163,6 +163,21 @@
     -fx-effect: dropshadow(gaussian, rgba(28,34,48,0.08), 6, 0, 0, 2);
 }
 
+.task-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(28,34,48,0.16), 10, 0, 0, 4);
+    -fx-border-color: -ember;
+    -fx-border-width: 0 0 0 3;
+    -fx-border-radius: 8;
+}
+
+.table-row-cell {
+    -fx-cursor: hand;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -steel-100;
+}
+
 .card-title {
     -fx-font-weight: bold;
     -fx-text-fill: -ink;

@@ -1,9 +1,12 @@
 package com.sprintforge.desktop.view;
 
 import com.sprintforge.desktop.client.ApiClient;
+import com.sprintforge.desktop.model.ProjectModels.ProjectResponse;
 import com.sprintforge.desktop.session.SessionManager;
+import javafx.animation.FadeTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
@@ -13,12 +16,20 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.util.Duration;
 
 /**
  * Structure generale de l'application une fois connecte : bandeau superieur,
  * navigation laterale, zone de contenu centrale echangee selon l'onglet actif.
+ * <p>
+ * {@link #switchCenter(Node)} applique un fondu enchaine a chaque changement
+ * de vue plutot qu'un {@code setCenter} brut : une transition animee, contrairement
+ * aux etats de survol CSS, necessite du code Java (JavaFX ne propose pas
+ * d'equivalent direct a la propriete CSS web {@code transition}).
  */
 public class MainView extends BorderPane {
+
+    private static final Duration FADE_DURATION = Duration.millis(180);
 
     private final ApiClient apiClient;
     private final ProjectListView projectListView;
@@ -68,7 +79,7 @@ public class MainView extends BorderPane {
         projectsButton.setSelected(true);
         projectsButton.setMaxWidth(Double.MAX_VALUE);
         projectsButton.getStyleClass().add("nav-button");
-        projectsButton.setOnAction(e -> setCenter(projectListView));
+        projectsButton.setOnAction(e -> switchCenter(projectListView));
 
         ToggleButton statisticsButton = new ToggleButton("Statistiques");
         statisticsButton.setToggleGroup(navGroup);
@@ -76,7 +87,7 @@ public class MainView extends BorderPane {
         statisticsButton.getStyleClass().add("nav-button");
         statisticsButton.setOnAction(e -> {
             statisticsView.refreshForCurrentProject();
-            setCenter(statisticsView);
+            switchCenter(statisticsView);
         });
 
         ToggleButton profileButton = new ToggleButton("Mon profil");
@@ -85,7 +96,7 @@ public class MainView extends BorderPane {
         profileButton.getStyleClass().add("nav-button");
         profileButton.setOnAction(e -> {
             profileView.refresh();
-            setCenter(profileView);
+            switchCenter(profileView);
         });
 
         VBox sidebar = new VBox(6, projectsButton, statisticsButton, profileButton);
@@ -95,9 +106,19 @@ public class MainView extends BorderPane {
         return sidebar;
     }
 
-    private void showTaskBoard(com.sprintforge.desktop.model.ProjectModels.ProjectResponse project) {
-        TaskBoardView taskBoardView = new TaskBoardView(apiClient, project, () -> setCenter(projectListView));
+    private void showTaskBoard(ProjectResponse project) {
+        TaskBoardView taskBoardView = new TaskBoardView(apiClient, project, () -> switchCenter(projectListView));
         statisticsView.setCurrentProject(project);
-        setCenter(taskBoardView);
+        switchCenter(taskBoardView);
+    }
+
+    /** Remplace le contenu central avec un leger fondu enchaine plutot qu'un changement brut. */
+    private void switchCenter(Node view) {
+        view.setOpacity(0);
+        setCenter(view);
+        FadeTransition fade = new FadeTransition(FADE_DURATION, view);
+        fade.setFromValue(0);
+        fade.setToValue(1);
+        fade.play();
     }
 }
