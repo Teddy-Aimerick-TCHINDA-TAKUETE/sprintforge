@@ -7,6 +7,7 @@ import type { TaskStatisticsResponse } from "../types/task";
 import { StatusChart } from "../components/statistics/StatusChart";
 import { PriorityChart } from "../components/statistics/PriorityChart";
 import { ErrorBanner } from "../components/common/ErrorBanner";
+import { SkeletonCharts } from "../components/common/Skeleton";
 
 export function StatisticsPage() {
   const [projects, setProjects] = useState<ProjectResponse[]>([]);
@@ -53,6 +54,8 @@ export function StatisticsPage() {
       {projects.length === 0 && (
         <p className="text-ink-muted">Aucun projet : creez-en un pour voir ses statistiques.</p>
       )}
+
+      {selectedId !== null && !stats && !error && <SkeletonCharts />}
 
       {stats && (
         <>

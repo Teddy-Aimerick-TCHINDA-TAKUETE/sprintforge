@@ -8,6 +8,7 @@ import { ProjectTable } from "../components/projects/ProjectTable";
 import { CreateProjectModal } from "../components/projects/CreateProjectModal";
 import { ErrorBanner } from "../components/common/ErrorBanner";
 import { StatCard } from "../components/common/StatCard";
+import { SkeletonStatCards, SkeletonTable } from "../components/common/Skeleton";
 
 export function ProjectsPage() {
   const { user } = useAuth();
@@ -46,7 +47,9 @@ export function ProjectsPage() {
 
       {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
 
-      {!loading && (
+      {loading ? (
+        <SkeletonStatCards />
+      ) : (
         <div className="grid grid-cols-3 gap-4">
           <StatCard label="Projets" value={projects.length} />
           <StatCard label="Taches au total" value={totalTasks} />
@@ -58,14 +61,14 @@ export function ProjectsPage() {
         <h2 className="text-lg font-bold text-ink">Projets</h2>
         <button
           onClick={() => setModalOpen(true)}
-          className="rounded-md bg-ember px-4 py-2.5 text-sm font-bold text-white hover:bg-ember-dark"
+          className="rounded-md bg-ember px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-ember-dark"
         >
           + Nouveau projet
         </button>
       </div>
 
       {loading ? (
-        <p className="text-ink-muted">Chargement...</p>
+        <SkeletonTable />
       ) : (
         <>
           <ProjectTable projects={projects} />

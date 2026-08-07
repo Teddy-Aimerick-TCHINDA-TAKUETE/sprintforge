@@ -12,7 +12,7 @@ export function Header() {
         </span>
         <button
           onClick={logout}
-          className="rounded-md bg-steel-200 px-3.5 py-2 text-sm font-medium text-ink hover:bg-steel-300"
+          className="rounded-md bg-steel-200 px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-steel-300"
         >
           Deconnexion
         </button>

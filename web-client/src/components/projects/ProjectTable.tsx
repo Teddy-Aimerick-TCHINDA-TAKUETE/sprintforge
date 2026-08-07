@@ -28,7 +28,7 @@ export function ProjectTable({ projects }: { projects: ProjectResponse[] }) {
             <tr
               key={project.id}
               onClick={() => navigate(`/projects/${project.id}`)}
-              className="cursor-pointer hover:bg-steel-50"
+              className="cursor-pointer transition-colors hover:bg-steel-50"
             >
               <td className="px-4 py-3 font-medium text-ink">{project.name}</td>
               <td className="max-w-md truncate px-4 py-3 text-ink-muted">{project.description}</td>

@@ -9,6 +9,7 @@ import { TypeBadge } from "../components/common/TypeBadge";
 import { ErrorBanner } from "../components/common/ErrorBanner";
 import { TaskDetailModal } from "../components/tasks/TaskDetailModal";
 import { StatCard } from "../components/common/StatCard";
+import { SkeletonProfileCard, SkeletonStatCards, SkeletonTable } from "../components/common/Skeleton";
 
 function initials(username: string): string {
   return username.slice(0, 2).toUpperCase();
@@ -51,9 +52,16 @@ export function ProfilePage() {
       <h1 className="text-2xl font-extrabold text-ink">Mon profil</h1>
 
       {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
-      {loading && <p className="text-sm text-ink-muted">Chargement...</p>}
 
-      {profile && (
+      {loading && (
+        <>
+          <SkeletonProfileCard />
+          <SkeletonStatCards />
+          <SkeletonTable />
+        </>
+      )}
+
+      {profile && !loading && (
         <>
           {/* --- Carte identite --- */}
           <div className="flex items-center gap-4 rounded-lg bg-white p-5 shadow-sm ring-1 ring-black/5">
@@ -81,9 +89,10 @@ export function ProfilePage() {
             <h2 className="text-sm font-bold text-ink">Mes taches assignees</h2>
 
             {myTasks.length === 0 ? (
-              <p className="rounded-lg border border-steel-200 bg-white py-10 text-center text-sm text-ink-muted">
-                Aucune tache ne vous est assignee pour l'instant.
-              </p>
+              <div className="rounded-lg border border-steel-200 bg-white py-12 text-center">
+                <p className="text-3xl">📭</p>
+                <p className="mt-2 text-sm text-ink-muted">Aucune tache ne vous est assignee pour l'instant.</p>
+              </div>
             ) : (
               <div className="overflow-hidden rounded-lg border border-steel-200 bg-white">
                 <table className="w-full text-left text-sm">
@@ -101,7 +110,7 @@ export function ProfilePage() {
                       <tr
                         key={task.id}
                         onClick={() => setSelectedTaskId(task.id)}
-                        className="cursor-pointer hover:bg-steel-50"
+                        className="cursor-pointer transition-colors hover:bg-steel-50"
                       >
                         <td className="px-4 py-3">
                           <TypeBadge type={task.type} />
