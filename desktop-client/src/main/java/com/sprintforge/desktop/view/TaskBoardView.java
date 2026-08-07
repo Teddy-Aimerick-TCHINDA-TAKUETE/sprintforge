@@ -1,16 +1,11 @@
 package com.sprintforge.desktop.view;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-
 import com.sprintforge.desktop.client.ApiClient;
 import com.sprintforge.desktop.client.ApiException;
 import com.sprintforge.desktop.model.ProjectModels.ProjectResponse;
 import com.sprintforge.desktop.model.TaskModels.TaskResponse;
 import com.sprintforge.desktop.model.TaskModels.TaskStatus;
 import com.sprintforge.desktop.model.TaskModels.UpdateTaskStatusRequest;
-
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -18,12 +13,17 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Tableau Kanban d'un projet : une colonne par {@link TaskStatus}. Le client ne
@@ -150,7 +150,10 @@ public class TaskBoardView extends VBox {
             }
         });
 
-        VBox card = new VBox(6, typeLabel, titleLabel, metaLabel, assigneeLabel, extraLabel, statusChoice);
+        Hyperlink detailLink = new Hyperlink("Voir le detail & commentaires");
+        detailLink.setOnAction(e -> TaskDetailDialog.show(apiClient, task.id(), this::refresh));
+
+        VBox card = new VBox(6, typeLabel, titleLabel, metaLabel, assigneeLabel, extraLabel, statusChoice, detailLink);
         card.getStyleClass().add("task-card");
         return card;
     }

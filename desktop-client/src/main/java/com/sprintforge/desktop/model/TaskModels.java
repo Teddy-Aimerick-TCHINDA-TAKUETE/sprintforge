@@ -61,4 +61,10 @@ public final class TaskModels {
             long totalEffortScore
     ) {
     }
+
+    public record CreateCommentRequest(String content) {
+    }
+
+    public record CommentResponse(Long id, String content, String authorUsername, Instant createdAt) {
+    }
 }
