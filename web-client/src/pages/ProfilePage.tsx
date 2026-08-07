@@ -8,6 +8,7 @@ import { STATUS_LABELS } from "../types/task";
 import { TypeBadge } from "../components/common/TypeBadge";
 import { ErrorBanner } from "../components/common/ErrorBanner";
 import { TaskDetailModal } from "../components/tasks/TaskDetailModal";
+import { StatCard } from "../components/common/StatCard";
 
 function initials(username: string): string {
   return username.slice(0, 2).toUpperCase();
@@ -126,15 +127,6 @@ export function ProfilePage() {
           onChanged={refresh}
         />
       )}
-    </div>
-  );
-}
-
-function StatCard({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-lg bg-white p-4 shadow-sm ring-1 ring-black/5">
-      <p className="text-2xl font-extrabold text-ember">{value}</p>
-      <p className="text-xs text-ink-muted">{label}</p>
     </div>
   );
 }
